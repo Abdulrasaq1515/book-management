@@ -8,18 +8,20 @@
   ],
   "scripts": {
     "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
-    "dev:frontend": "cd frontend && npm run dev",
-    "dev:backend": "cd backend && npm run start:dev",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "build:frontend": "cd frontend && npm run build",
-    "build:backend": "cd backend && npm run build",
-    "build": "npm run build:backend && npm run build:frontend",
-    "start:backend": "cd backend && npm run start:prod",
-    "start:frontend": "cd frontend && npm run preview",
-    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "dev:frontend": "node init && cd frontend && npm run dev",
+    "dev:backend": "node init && cd backend && npm run start:dev",
+    "dev": "node init && concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "node init && cd frontend && npm run build",
+    "build:backend": "node init && cd backend && npm run build",
+    "build": "node init && npm run build:backend && npm run build:frontend",
+    "start:backend": "node init && cd backend && npm run start:prod",
+    "start:frontend": "node init && cd frontend && npm run preview",
+    "start": "node init && concurrently \"npm run start:backend\" \"npm run start:frontend\"",
     "test": "cd backend && npm test"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2"
   }
 }
